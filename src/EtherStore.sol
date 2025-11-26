@@ -22,3 +22,43 @@ contract EtherStore {
         return address(this).balance;
     }
 }
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+/**
+ * @title SimpleStorage
+ * @dev Stores a simple unsigned integer value and allows retrieval and updating.
+ */
+contract SimpleStorage {
+    // State variable to store the value
+    uint256 private storedData;
+
+    // Event to be emitted when the stored data is updated
+    event DataStored(uint256 newValue, address indexed updater);
+
+    /**
+     * @dev Initializes the contract with an initial value of 0.
+     */
+    constructor() {
+        storedData = 0;
+    }
+
+    /**
+     * @notice Retrieves the current stored value.
+     * @return The current value of storedData.
+     */
+    function retrieve() public view returns (uint256) {
+        return storedData;
+    }
+
+    /**
+     * @notice Updates the stored value to the new provided number.
+     * @param newValue The new number to store.
+     */
+    function store(uint256 newValue) public {
+        storedData = newValue;
+        // Emit the event to log the transaction
+        emit DataStored(newValue, msg.sender);
+    }
+}
